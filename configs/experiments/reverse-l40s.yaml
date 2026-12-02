@@ -1,0 +1,34 @@
+version: 1
+devices: [cuda:0]
+seeds: [17, 29, 41]
+eval_seed: 10017
+sft_steps: 1200
+save_every: 40
+algorithms:
+  reinforce: {}
+  rloo: {}
+  grpo:
+    options:
+      clip_ratio: 0.2
+  ppo:
+    options:
+      clip_ratio: 0.2
+      entropy_coef: 0.005
+benchmarks:
+  reverse:
+    config: ../training/reverse-l40s.yaml
+    eval_cases:
+      clean:
+        environment:
+          error_probability: 0.0
+          timeout_probability: 0.0
+      transient:
+        environment:
+          error_probability: 0.10
+          timeout_probability: 0.15
+      no_tools:
+        eval_strata: [direct, span, chain]
+        environment:
+          allowed_tools: []
+          error_probability: 0.0
+          timeout_probability: 0.0

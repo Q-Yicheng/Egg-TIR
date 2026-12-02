@@ -1,0 +1,19 @@
+version: 1
+devices: [cuda:0]
+seeds: [17]
+eval_seed: 10017
+sft_steps: 250
+save_every: 50
+algorithms:
+  rloo: {}
+  grpo: {}
+  ppo: {}
+benchmarks:
+  reverse:
+    config: ../training/reverse-pilot.yaml
+    eval_cases:
+      clean: {}
+      transient:
+        environment:
+          error_probability: 0.10
+          timeout_probability: 0.15

@@ -1,0 +1,21 @@
+model:
+  preset: tiny
+environment:
+  call_cost: 0.01
+  format_bonus: 0.15
+algorithm:
+  name: grpo
+rollout:
+  max_new_tokens: 112
+  max_turns: 8
+  max_observation_tokens: 96
+seed: 17
+eval_seed: 10017
+device: cpu
+cpu_threads: 1
+steps: 3
+batch_size: 4
+group_size: 4
+update_epochs: 2
+learning_rate: 0.005
+eval_episodes: 4

@@ -1,0 +1,38 @@
+version: 1
+devices: [cuda:0]
+seeds: [17, 29, 41]
+eval_seed: 10017
+sft_steps: 1000
+save_every: 40
+algorithms:
+  rloo: {}
+  grpo: {}
+  ppo: {}
+benchmarks:
+  search:
+    config: ../training/search-l40s.yaml
+    eval_cases:
+      clean:
+        environment:
+          error_probability: 0.0
+          timeout_probability: 0.0
+      transient:
+        environment:
+          error_probability: 0.08
+          timeout_probability: 0.12
+  stateful:
+    config: ../training/stateful-l40s.yaml
+    eval_cases:
+      clean:
+        environment:
+          error_probability: 0.0
+          timeout_probability: 0.0
+      transient:
+        environment:
+          error_probability: 0.10
+          timeout_probability: 0.15
+      tight_budget:
+        environment:
+          max_calls: 4
+          error_probability: 0.10
+          timeout_probability: 0.15

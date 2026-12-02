@@ -1,0 +1,5 @@
+include README.md README.zh-CN.md TECHNICAL_REPORT.md
+recursive-include configs *.yaml
+recursive-include docs *.webp *.md
+recursive-include examples *.py
+recursive-include tests *.py

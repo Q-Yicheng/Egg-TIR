@@ -1,0 +1,25 @@
+model:
+  preset: gpu
+environment:
+  name: search
+  options:
+    top_k: 3
+  max_calls: 8
+  error_probability: 0.03
+  timeout_probability: 0.02
+  call_cost: 0.01
+  format_bonus: 0.05
+algorithm:
+  name: grpo
+  options:
+    clip_ratio: 0.2
+    kl_coef: 0.01
+rollout:
+  max_new_tokens: 192
+  max_turns: 12
+device: cuda
+batch_size: 8
+group_size: 4
+steps: 5
+update_epochs: 2
+learning_rate: 0.0003

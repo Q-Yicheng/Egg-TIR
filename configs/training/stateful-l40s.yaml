@@ -1,0 +1,29 @@
+model:
+  preset: l40s
+environment:
+  name: stateful
+  max_calls: 8
+  call_cost: 0.01
+  format_bonus: 0.02
+  error_probability: 0.03
+  timeout_probability: 0.03
+rollout:
+  max_new_tokens: 104
+  max_turns: 9
+  max_payload_tokens: 36
+  max_observation_tokens: 48
+  temperature: 0.9
+device: cuda
+precision: bf16
+benchmark_seed: 8131
+seed: 17
+steps: 160
+batch_size: 32
+group_size: 8
+rollout_batch_size: 96
+learner_microbatch_size: 24
+update_epochs: 1
+sft_learning_rate: 0.0003
+learning_rate: 0.000075
+eval_episodes: 96
+eval_batch_size: 24

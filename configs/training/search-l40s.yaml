@@ -1,0 +1,31 @@
+model:
+  preset: l40s
+environment:
+  name: search
+  options:
+    top_k: 3
+  max_calls: 8
+  call_cost: 0.01
+  format_bonus: 0.02
+  error_probability: 0.02
+  timeout_probability: 0.01
+rollout:
+  max_new_tokens: 132
+  max_turns: 9
+  max_payload_tokens: 40
+  max_observation_tokens: 64
+  temperature: 0.9
+device: cuda
+precision: bf16
+benchmark_seed: 5721
+seed: 17
+steps: 160
+batch_size: 32
+group_size: 8
+rollout_batch_size: 96
+learner_microbatch_size: 24
+update_epochs: 1
+sft_learning_rate: 0.0003
+learning_rate: 0.000075
+eval_episodes: 96
+eval_batch_size: 24

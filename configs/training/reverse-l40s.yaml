@@ -1,0 +1,37 @@
+model:
+  preset: l40s
+environment:
+  name: reverse
+  options:
+    tiers: [direct, span, chain]
+    weights: [0.35, 0.30, 0.35]
+    lengths:
+      direct: [4, 12]
+      span: [5, 16]
+      chain: [7, 20]
+  max_calls: 7
+  call_cost: 0.01
+  format_bonus: 0.02
+  error_probability: 0.02
+  timeout_probability: 0.01
+rollout:
+  max_new_tokens: 112
+  max_turns: 8
+  max_payload_tokens: 36
+  max_observation_tokens: 40
+  temperature: 0.9
+device: cuda
+precision: bf16
+benchmark_seed: 4107
+seed: 17
+steps: 180
+batch_size: 32
+group_size: 8
+rollout_batch_size: 128
+learner_microbatch_size: 32
+update_epochs: 1
+sft_learning_rate: 0.0003
+learning_rate: 0.00005
+eval_episodes: 192
+eval_batch_size: 32
+eval_strata: [direct, span, chain]
